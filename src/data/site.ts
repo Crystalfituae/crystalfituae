@@ -54,6 +54,8 @@ export const site = {
   adsLeadLabel: import.meta.env.PUBLIC_GADS_LEAD_LABEL || '',
   // Meta (Facebook/Instagram) Pixel ID, digits only
   metaPixelId: import.meta.env.PUBLIC_META_PIXEL_ID || '1630119451476255',
+  // OpenAI (ChatGPT Ads) Measurement Pixel ID — loads only after cookie consent
+  openaiPixelId: import.meta.env.PUBLIC_OPENAI_PIXEL_ID || 'RBBHSneWueZjsVqAZxRaYv',
 };
 
 export const categories = {

@@ -1,11 +1,11 @@
 ---
-// Google Analytics 4 / Google Ads / Meta Pixel with a cookie-consent banner.
+// Google Analytics 4 / Google Ads / Meta Pixel / OpenAI (ChatGPT Ads) Pixel with a cookie-consent banner.
 // Nothing is rendered until at least one ID is set in src/data/site.ts (or the PUBLIC_* env vars).
-// Google tags load in Consent Mode v2 ("denied" until the visitor accepts); the Meta Pixel loads only after consent.
+// Google tags load in Consent Mode v2 ("denied" until the visitor accepts); the Meta and OpenAI pixels load only after consent.
 // Conversions: form sent (generate_lead / Lead), click on phone, WhatsApp or e-mail (contact / Contact).
 import { site } from '../data/site';
-const cfg = { ga: site.gaId, ads: site.adsId, adsLead: site.adsLeadLabel, pixel: site.metaPixelId };
-const enabled = !!(cfg.ga || cfg.ads || cfg.pixel);
+const cfg = { ga: site.gaId, ads: site.adsId, adsLead: site.adsLeadLabel, pixel: site.metaPixelId, oai: site.openaiPixelId };
+const enabled = !!(cfg.ga || cfg.ads || cfg.pixel || cfg.oai);
 ---
 {enabled && (
   <>
@@ -35,10 +35,16 @@ const enabled = !!(cfg.ga || cfg.ads || cfg.pixel);
           load('https://connect.facebook.net/en_US/fbevents.js');
           fbq('init', cfg.pixel); fbq('track', 'PageView');
         }
+        function oai() {
+          if (!cfg.oai || w.oaiq) return;
+          w.oaiq = function () { (w.oaiq.q = w.oaiq.q || []).push(arguments); };
+          oaiq('init', { pixelId: cfg.oai });
+          load('https://bzrcdn.openai.com/sdk/oaiq.min.js');
+        }
         // load after the page is shown so tracking never slows down the first paint
         function start() {
           if (cfg.ga || cfg.ads) load('https://www.googletagmanager.com/gtag/js?id=' + (cfg.ga || cfg.ads));
-          if (stored === 'granted') pixel();
+          if (stored === 'granted') { pixel(); oai(); }
         }
         if (d.readyState === 'complete') start(); else w.addEventListener('load', function () { setTimeout(start, 0); });
 
@@ -50,7 +56,7 @@ const enabled = !!(cfg.ga || cfg.ads || cfg.pixel);
           try { localStorage.setItem(KEY, v); } catch (err) {}
           stored = v; box.hidden = true;
           gtag('consent', 'update', { ad_storage: v, analytics_storage: v, ad_user_data: v, ad_personalization: v });
-          if (v === 'granted') pixel();
+          if (v === 'granted') { pixel(); oai(); }
         });
 
         // conversion helpers used by the contact form and link clicks
@@ -60,9 +66,11 @@ const enabled = !!(cfg.ga || cfg.ads || cfg.pixel);
             gtag('event', 'generate_lead', data);
             if (cfg.ads && cfg.adsLead) gtag('event', 'conversion', { send_to: cfg.ads + '/' + cfg.adsLead });
             if (w.fbq) fbq('track', 'Lead', data);
+            if (w.oaiq) oaiq('measure', 'lead_created', { type: 'customer_action' }, { event_id: 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8) });
           } else {
             gtag('event', 'contact', { method: kind });
             if (w.fbq) fbq('track', 'Contact', { method: kind });
+            if (w.oaiq) oaiq('measure', 'custom', { type: 'custom' }, { custom_event_name: 'contact_click' });
           }
         };
         d.addEventListener('click', function (e) {
