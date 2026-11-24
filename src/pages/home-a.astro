@@ -1,0 +1,208 @@
+---
+// DRAFT (noindex) — Home redesign, variant A "Sharpen": same building blocks as the live home,
+// rewritten for the Food & Beverage (F&B) owner. Delete after the owner chooses.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Masonry from '../components/Masonry.astro';
+import data from '../data/home-faq.json';
+import { site } from '../data/site';
+import '../styles/portfolio.css';
+import '../styles/pages.css';
+import heroImg from '../assets/site/home-6.jpg';
+import l1 from '../assets/home/latest-1.jpg';
+import l2 from '../assets/home/latest-2.jpg';
+import l3 from '../assets/home/latest-3.jpg';
+import l4 from '../assets/home/latest-4.jpg';
+import l5 from '../assets/home/latest-5.jpg';
+import l6 from '../assets/home/latest-6.jpg';
+
+const all = await getCollection('projects', ({ data }) => !data.draft);
+const sp = all.find((p) => p.id === 'roasters-science-park-dubai')!.data.cover as ImageMetadata;
+const fnbSteps: [string, string][] = [
+  ['BOQ & Agreement', 'Scope and a detailed BOQ agreed with you — one agreement for the whole project.'],
+  ['Material Approvals', 'You approve finishes on physical samples. Nothing is ordered without your signature.'],
+  ['On-site Verification', 'Measurements, existing services and the landlord’s requirements checked on site.'],
+  ['Authority Approvals', 'Landlord NOC, Dubai Municipality food safety, Civil Defence and DEWA — submitted and followed up.'],
+  ['Fit-out Works', 'Civil, MEP, kitchen exhaust, joinery and finishes. One team, one programme, weekly reports.'],
+  ['Inspections & Handover', 'Inspections, snagging and completion certificates before your opening day.'],
+];
+const latest = [
+  { img: l1, span: 2, title: 'WALA Coffee & Roastery', sub: 'Al Quoz · 450 m²', slug: 'wala-coffee-roastery' },
+  { img: l2, span: 1, title: 'Panmi Cafe', sub: 'Dubai Hills · 210 m²', slug: 'panmi-coffee-shop-dubai-hills' },
+  { img: sp, span: 1, title: 'Roasters, Science Park', sub: 'Dubai Science Park · 566 m²', slug: 'roasters-science-park-dubai' },
+  { img: l4, span: 2, title: 'Roasters Specialty Coffee', sub: 'Dubai Hills · 360 m²', slug: 'roasters-dubai-hills' },
+  { img: l5, span: 2, title: 'YOY Neo Bistro', sub: 'Shangri-La Hotel, Sheikh Zayed Rd', slug: 'restaurant-contractor-dubai-yoy-neo-bistro' },
+  { img: l3, span: 2, title: 'Gari Tatintsian Gallery', sub: 'Dubai Design District', slug: 'gary-tatintsian-gallery' },
+  { img: l6, span: 2, title: 'Self.Space Studio', sub: 'Al Quoz', slug: 'self-space-studio-dubai' },
+];
+const more: [string, string][] = [
+  ['Offices, clinics & retail', '/commercial-fit-out-dubai/'],
+  ['Villas & apartments', '/villa-interior-design-dubai/'],
+  ['Interior design & MEP', '/interior-design-mep-dubai/'],
+];
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*', { eager: true });
+const lg = (n: string) => Object.entries(logos).find(([k]) => k.endsWith('/' + n))![1].default;
+const approved: [string, string][] = [['emaar-logo-1.png', 'Emaar'], ['aw-dh-pv-pos-rgb-en-002.png', 'Dubai Holding'], ['tecom-group.png', 'TECOM'], ['nakheel-properties-logo-2.png', 'Nakheel'], ['dub-gov-300.png', 'Government of Dubai'], ['trakhees.png', 'Trakhees'], ['1621791093880-1.png', 'IDAMA']];
+const faq = data as [string, string][];
+---
+<Base noindex title="DRAFT A – Home | Crystal Fit" description="Draft">
+
+  <!-- 1. Hero: a real restaurant in service, built and approved by Crystal Fit -->
+  <section class="a-hero">
+    <Image src={heroImg} alt="YOY restaurant at The Pointe, Palm Jumeirah — fit-out and approvals by Crystal Fit" class="a-hero__img" widths={[480, 800, 1080, 1440, 1920]} sizes="100vw" loading="eager" fetchpriority="high" quality={72} />
+    <div class="a-hero__content">
+      <h1>Café &amp; Restaurant<br />Fit-Out in Dubai</h1>
+      <p>One contract from empty unit to opening day: design, landlord NOC and authority approvals, fit-out and joinery by our in-house skilled labour.</p>
+      <div class="a-hero__btns">
+        <a class="a-btn a-btn--white" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> WhatsApp us</a>
+        <a class="a-btn a-btn--line" href="#contact-form">Get a quote</a>
+      </div>
+    </div>
+    <div class="a-hero__proof">
+      <ul><li><b>2014</b> in the UAE</li><li><b>200+</b> projects handed over</li><li><b>90 days</b> shell &amp; core to opening</li></ul>
+      <span>On photo: YOY restaurant, The Pointe — 222 m², Nakheel, DM, DCD &amp; DEWA approved</span>
+    </div>
+  </section>
+
+  <!-- 2. Latest projects: F&B first, other services as quiet links -->
+  <section class="latest a-latest">
+    <div class="a-head"><h2 class="latest__title">Latest projects</h2><a class="a-link" href="/featured-projects_category/fb/">All café &amp; restaurant projects →</a></div>
+    <Masonry id="latest" class="latest__grid">
+      {latest.map((x) => (
+        <article class="pcard" data-span={x.span} data-span-2="1">
+          <a href={`/featured-projects/${x.slug}/`} class="pcard__media" style={`aspect-ratio:${x.img.width}/${x.img.height}`}>
+            <Image src={x.img} alt={x.title} widths={[360, 480, 640, 800, 1080, 1320]} sizes={x.span === 2 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 992px) 25vw, (min-width: 768px) 50vw, 100vw'} loading="lazy" />
+          </a>
+          <div class="pcard__body">
+            <h3 class="pcard__title"><a href={`/featured-projects/${x.slug}/`}>{x.title}</a></h3>
+            <div class="pcard__sub">{x.sub}</div>
+          </div>
+        </article>
+      ))}
+    </Masonry>
+    <ul class="a-more">
+      <li><a href="/cafe-restaurant-fit-out-dubai/">Cafés &amp; restaurants <i>→</i></a></li>
+      {more.map(([t, h]) => <li><a href={h}>{t} <i>→</i></a></li>)}
+    </ul>
+  </section>
+
+  <!-- 3. How a café opens with us -->
+  <section class="a-dark a-steps">
+    <div class="a-wrap">
+      <h2 class="a-h2">From empty unit to opening day</h2>
+      <ol>
+        {fnbSteps.map(([t, d], i) => <li><span>{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+      <a class="a-btn a-btn--white" href={site.whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" size={16} /> Send us your unit details</a>
+    </div>
+  </section>
+
+  <!-- 4. Landlords & authorities -->
+  <section class="a-approved">
+    <h2 class="a-h2">We deliver to the standards of</h2>
+    <ul>{approved.map(([f, n]) => <li><Image src={lg(f)} alt={`${n} logo`} widths={[160, 320]} sizes="120px" loading="lazy" /></li>)}</ul>
+  </section>
+
+  <!-- 5. FAQ (black, verbatim questions) -->
+  <section class="a-dark">
+    <div class="faq a-faq">
+      <h2 class="faq__title">FAQ</h2>
+      <div class="faq__list">
+        {faq.map(([q, a]) => (
+          <details class="faq__item">
+            <summary><span>{q}</span><span class="a-plus" aria-hidden="true"></span></summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<style is:global>
+  .a-hero { position: relative; height: min(calc(100vh - 112px), 820px); min-height: 600px; overflow: hidden; background: #111; color: #fff; }
+  .a-hero__img { width: 100%; height: 100%; object-fit: cover; }
+  .a-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.78) 0%, rgba(0,0,0,.45) 45%, rgba(0,0,0,.05) 80%), linear-gradient(0deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 30%); }
+  .a-hero__content { position: absolute; z-index: 1; left: 60px; top: 46%; transform: translateY(-50%); max-width: 46vw; font-family: var(--ff-head); }
+  .a-hero h1 { font-size: var(--fs-h1); line-height: var(--lh-h1); font-weight: 400; letter-spacing: 4px; text-transform: uppercase; margin: 0 0 24px; text-wrap: balance; }
+  .a-hero p { font-family: var(--ff-head); font-size: var(--fs-lead); line-height: var(--lh-lead); font-weight: 300; max-width: 34ch; margin: 0 0 34px; color: #eee; }
+  .a-hero__btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .a-btn { font-family: var(--ff-head); font-size: var(--fs-btn); line-height: var(--lh-btn); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; transition: background .2s, color .2s; }
+  .a-btn--white { background: #fff; color: #000; }
+  .a-btn--white:hover { background: #e9e9e9; }
+  .a-btn--line { border: 1px solid #fff; color: #fff; }
+  .a-btn--line:hover { background: #fff; color: #000; }
+  .a-btn:focus-visible, .a-link:focus-visible, .a-more a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .a-hero__proof { position: absolute; z-index: 1; left: 60px; right: 60px; bottom: 34px; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; font-family: var(--ff-head); border-top: 1px solid rgba(255,255,255,.3); padding-top: 20px; }
+  .a-hero__proof ul { display: flex; gap: 48px; }
+  .a-hero__proof li { font-size: var(--fs-small); line-height: var(--lh-small); color: #ddd; }
+  .a-hero__proof b { display: block; font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 700; letter-spacing: 1px; color: #fff; font-variant-numeric: lining-nums; }
+  .a-hero__proof span { font-size: var(--fs-cap); line-height: var(--lh-cap); color: #bbb; text-align: right; max-width: 300px; }
+  .a-latest { background: #fff; padding-top: 80px; }
+  .a-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px; }
+  .a-head .latest__title { color: #000; }
+  .a-link { font-family: var(--ff-head); font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #000; border-bottom: 1px solid #000; padding-bottom: 2px; }
+  .a-latest .pcard__sub { font-family: var(--ff-head); font-size: var(--fs-small); color: #666; }
+  .a-more { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #000; margin: 20px 20px 0; }
+  .a-more a { display: flex; justify-content: space-between; gap: 12px; padding: 22px 24px 22px 0; font-family: var(--ff-head); font-size: var(--fs-card); line-height: var(--lh-card); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #000; }
+  .a-more i { font-style: normal; transition: transform .2s; }
+  .a-more a:hover i { transform: translateX(6px); }
+  .a-dark { background: #000; color: #fff; }
+  .a-wrap { max-width: 1360px; margin: 0 auto; padding: 90px 40px; font-family: var(--ff-head); }
+  .a-h2 { text-wrap: balance; font-family: var(--ff-head); font-size: var(--fs-h2); line-height: var(--lh-h2); font-weight: 200; text-transform: uppercase; margin: 0 0 50px; }
+  .a-steps ol { list-style: none; padding: 0; margin: 0 0 56px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 28px; counter-reset: s; }
+  .a-steps li { border-top: 1px solid #444; padding-top: 22px; }
+  .a-steps li span { font-size: var(--fs-label); line-height: var(--lh-label); font-weight: 700; letter-spacing: 2px; color: #888; }
+  .a-steps h3 { font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 500; letter-spacing: 1px; text-transform: uppercase; margin: 12px 0 10px; text-wrap: balance; }
+  .a-steps p { font-family: var(--ff-head); font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 300; color: #bbb; margin: 0; }
+  .a-approved { text-align: center; padding: 80px 40px; background: #fff; font-family: var(--ff-head); }
+  .a-approved .a-h2 { color: var(--dark); }
+  .a-approved ul { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px 56px; max-width: 1200px; margin: 0 auto; }
+  .a-approved li { width: 120px; height: 100px; display: flex; align-items: center; justify-content: center; }
+  .a-approved img { max-width: 100%; max-height: 100%; width: auto; height: auto; filter: grayscale(1) contrast(1.1); mix-blend-mode: multiply; opacity: .85; }
+  .a-faq { margin: 0 auto; padding: 90px 40px; max-width: 1200px; }
+  .a-faq .faq__title { color: #fff; margin-bottom: 30px; }
+  .a-faq .faq__item { border-bottom: 1px solid #333; }
+  .a-faq .faq__item:first-child { border-top: 1px solid #333; }
+  .a-faq .faq__item summary { color: #fff; padding: 20px 0; }
+  .a-faq .faq__item p { color: #bbb; padding: 0 0 22px; max-width: 70ch; }
+  .a-plus { position: relative; flex: none; width: 14px; height: 14px; }
+  .a-plus::before, .a-plus::after { content: ''; position: absolute; left: 0; top: 6.5px; width: 14px; height: 1px; background: currentColor; transition: transform .25s; }
+  .a-plus::after { transform: rotate(90deg); }
+  .faq__item[open] .a-plus::after { transform: rotate(0); }
+  ::selection { background: #000; color: #fff; }
+  .a-dark ::selection { background: #fff; color: #000; }
+  @media (max-width: 1024px) {
+    .a-hero__content { max-width: 70vw; }
+    .a-steps ol { grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
+    .a-more { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .a-hero { height: auto; min-height: 0; display: flex; flex-direction: column; }
+    .a-hero__img { position: absolute; inset: 0; }
+    .a-hero::after { background: linear-gradient(0deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.55) 55%, rgba(0,0,0,.2) 100%); }
+    .a-hero__content { position: relative; left: auto; top: auto; transform: none; max-width: none; padding: 200px 20px 28px; }
+    .a-hero h1 { letter-spacing: 2px; }
+    .a-hero p { font-size: var(--fs-body); line-height: var(--lh-body); }
+    .a-hero__btns .a-btn { flex: 1 1 100%; justify-content: center; }
+    .a-hero__proof { position: relative; left: auto; right: auto; bottom: auto; margin: 0 20px 26px; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .a-hero__proof ul { gap: 22px; }
+    .a-hero__proof span { text-align: left; }
+    .a-latest { padding-top: 50px; }
+    .a-head { padding: 0 10px; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .a-more { grid-template-columns: 1fr; margin: 10px 10px 0; }
+    .a-wrap { padding: 60px 20px; }
+    .a-h2 { margin-bottom: 30px; }
+    .a-steps ol { grid-template-columns: 1fr; gap: 0; margin-bottom: 36px; }
+    .a-steps li { display: grid; grid-template-columns: 40px 1fr; padding: 18px 0; }
+    .a-steps li span { grid-row: span 2; padding-top: 4px; }
+    .a-steps h3 { margin: 0 0 6px; }
+    .a-steps .a-btn { width: 100%; justify-content: center; }
+    .a-approved { padding: 56px 16px; }
+    .a-approved ul { gap: 10px 26px; }
+    .a-approved li { width: 90px; height: 76px; }
+    .a-faq { padding: 60px 20px; }
+  }
+</style>
