@@ -1,6 +1,7 @@
 ---
 title: "Al Mizhar, Villa \"Windsor\""
 heading: "Al Mizhar, Villa \"Windsor\""
+draft: true
 order: 999
 listed: false
 size: half

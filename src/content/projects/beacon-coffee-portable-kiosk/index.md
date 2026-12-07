@@ -1,6 +1,7 @@
 ---
 title: "Beacon Coffee Portable Kiosk"
 heading: "Beacon Coffee Portable Kiosk"
+draft: true
 order: 999
 listed: false
 size: half

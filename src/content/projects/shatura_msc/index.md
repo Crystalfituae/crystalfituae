@@ -1,6 +1,7 @@
 ---
 title: "Shatura Residential Complex, Moscow"
 heading: "Shatura Residential Complex, Moscow"
+draft: true
 order: 999
 listed: false
 size: half

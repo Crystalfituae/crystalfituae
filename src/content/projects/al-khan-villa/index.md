@@ -1,6 +1,7 @@
 ---
 title: "Al Khan Villa, Sharjah"
 heading: "Al Khan Villa, Sharjah"
+draft: true
 order: 999
 listed: false
 size: half

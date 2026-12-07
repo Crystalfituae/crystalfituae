@@ -1,6 +1,7 @@
 ---
 title: "West Gate Cinema, Nairobi"
 heading: "West Gate Cinema, Nairobi"
+draft: true
 order: 999
 listed: false
 size: half

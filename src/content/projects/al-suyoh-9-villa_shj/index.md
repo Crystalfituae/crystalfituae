@@ -1,6 +1,7 @@
 ---
 title: "Al Suyoh Suburb Villa, Sharjah"
 heading: "Al Suyoh Suburb Villa, Sharjah"
+draft: true
 order: 999
 listed: false
 size: half

@@ -67,7 +67,7 @@ export const categories = {
 // "Other cases" carousel shown on every project page (same list as the original site)
 export const otherCases = [
   'mercure-gold-hotel-interior-design', 'livrichy-real-estates-office', 'amv-aesthetic-clinic', 'roasters-coffee-nad-al-sheba-mall',
-  'the-game-premium-lounge', 'beacon-coffee-portable-kiosk', 'villa-windsor_dxb', 'restaurant-contractor-dubai-yoy-neo-bistro',
+  'the-game-premium-lounge', 'wala-coffee-roastery', 'springs-townhouse-dubai', 'restaurant-contractor-dubai-yoy-neo-bistro',
   'nad-al-sheba-villa-moderna-dubai',
 ];
 

@@ -38,3 +38,10 @@
 /featured-projects/new-test-project/                          /portfolio/                                301
 /featured-projects_category/architecture/                     /featured-projects_category/residential/   301
 /featured-projects_category/horeca/                           /featured-projects_category/fb/            301
+# hidden old design-only projects removed from the site (owner 2026-12-07)
+/featured-projects/shatura_msc/                       /featured-projects_category/residential/  301
+/featured-projects/villa-windsor_dxb/                 /featured-projects_category/residential/  301
+/featured-projects/al-suyoh-9-villa_shj/              /featured-projects_category/residential/  301
+/featured-projects/al-khan-villa/                     /featured-projects_category/residential/  301
+/featured-projects/beacon-coffee-portable-kiosk/      /featured-projects_category/fb/           301
+/featured-projects/west-gate-cinema-interior-design/  /featured-projects_category/commercial/   301
