@@ -45,3 +45,8 @@
 /featured-projects/al-khan-villa/                     /featured-projects_category/residential/  301
 /featured-projects/beacon-coffee-portable-kiosk/      /featured-projects_category/fb/           301
 /featured-projects/west-gate-cinema-interior-design/  /featured-projects_category/commercial/   301
+# old WordPress feeds / paging still crawled by Google (Search Console 404 list, 2026-12-21)
+/featured-projects/:slug/feed/                     /featured-projects/:slug/                  301
+/featured-projects_category/:cat/feed/             /featured-projects_category/:cat/          301
+/featured-projects_category/:cat/page/:n/          /featured-projects_category/:cat/          301
+/comments/feed/                                    /                                          301

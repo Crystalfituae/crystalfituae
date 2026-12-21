@@ -27,7 +27,7 @@ const filters: [string, string][] = [['*', 'Show all'], ['fb', 'Food & Beverage 
   </ul>
   <section class="pgrid">
     <Masonry id="portfolio-grid" class="pgrid__list">
-      {projects.map((p, i) => <ProjectCard p={p} eager={i < 2} />)}
+      {projects.map((p) => <ProjectCard p={p} />)}
     </Masonry>
   </section>
   <script>

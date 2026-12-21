@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { services } from '../data/services';
+import lastmod from '../data/lastmod.json';
 
 export const GET: APIRoute = async ({ site }) => {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -8,6 +9,10 @@ export const GET: APIRoute = async ({ site }) => {
     ...services.filter((s) => !s.draft && !s.off).map((s) => `/${s.slug}/`),
     '/featured-projects_category/commercial/', '/featured-projects_category/fb/', '/featured-projects_category/residential/',
     ...projects.map((p) => `/featured-projects/${p.id}/`)];
-  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>${new URL(p, site)}</loc></url>`).join('\n')}\n</urlset>\n`;
+  const lm = lastmod as Record<string, string>;
+  const svc = new Set(services.map((s) => `/${s.slug}/`));
+  const dateOf = (p: string) => lm[p] ?? (svc.has(p) ? lm.services : p.startsWith('/featured-projects_category/') ? lm.projects : undefined);
+  const url = (p: string) => { const d = dateOf(p); return `  <url><loc>${new URL(p, site)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`; };
+  const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map(url).join('\n')}\n</urlset>\n`;
   return new Response(body, { headers: { 'Content-Type': 'application/xml' } });
 };

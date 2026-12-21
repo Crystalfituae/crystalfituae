@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Masonry from '../../components/Masonry.astro';
 import Icon from '../../components/Icon.astro';
 import { otherCases, scopeText } from '../../data/site';
+import { services } from '../../data/services';
 import '../../styles/project.css';
 
 export async function getStaticPaths() {
@@ -32,6 +33,11 @@ const facts = [
   ['By others', scopeText(d.scope).others],
   ['Approvals', d.approvals.join(' · ') || undefined],
 ].filter((f): f is [string, string] => !!f[1]);
+// internal link to the matching service page (SEO: tells Google which service each project belongs to)
+const svcSlug = !d.scope.includes('fitout') && d.scope.includes('design') ? 'interior-design-mep-dubai'
+  : ({ fb: 'cafe-restaurant-fit-out-dubai', commercial: 'commercial-fit-out-dubai', residential: 'villa-interior-design-dubai' } as Record<string, string>)[d.categories[0] ?? ''];
+const svc = services.find((s) => s.slug === svcSlug && !s.draft && !s.off);
+const svcLink = svc && { href: `/${svc.slug}/`, label: svc.title.replace(/\s*\|.*$/, '') };
 const schema = [
   { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
@@ -53,7 +59,7 @@ const schema = [
           </div>
           <div class="pinfo__body">
             <h1 class="pinfo__title">{d.heading}</h1>
-            {facts.length > 0 && <div class="pinfo__text pfacts">{facts.map(([k, v]) => <p><strong>{k.toUpperCase()}:</strong> {v}</p>)}</div>}
+            {(facts.length > 0 || svcLink) && <div class="pinfo__text pfacts">{facts.map(([k, v]) => <p><strong>{k.toUpperCase()}:</strong> {v}</p>)}{svcLink && <p><strong>SERVICE:</strong> <a href={svcLink.href}>{svcLink.label}</a></p>}</div>}
             <div class="pdesc"><Content /></div>
             <button type="button" class="pdesc__more" aria-expanded="false" hidden>Read more +</button>
           </div>
@@ -107,6 +113,7 @@ const schema = [
       <div class="pclassic__body">
         <h1 class="pclassic__title">{d.heading}</h1>
         {facts.map(([k, v]) => (<><h6>{k}</h6><p>{v}</p></>))}
+        {svcLink && <><h6>Service</h6><p><a href={svcLink.href}>{svcLink.label}</a></p></>}
         <div class="pdesc"><Content /></div>
         <button type="button" class="pdesc__more" aria-expanded="false" hidden>Read more +</button>
       </div>

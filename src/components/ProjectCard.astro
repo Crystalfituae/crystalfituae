@@ -11,7 +11,7 @@ const span = p.data.size === 'quarter' ? 1 : 2;
     <span class="pcard__plus" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span>
   </a>
   <div class="pcard__body">
-    <h6 class="pcard__title"><a href={href}>{p.data.title}</a></h6>
+    <h2 class="pcard__title"><a href={href}>{p.data.title}</a></h2>
     <ul class="pcard__cats">
       {p.data.categories.map((c: keyof typeof categories) => <li><a href={`/featured-projects_category/${c}/`}>{categories[c]}</a></li>)}
     </ul>
