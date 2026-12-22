@@ -19,7 +19,7 @@ faq:
     a: "A registered consultant or contractor submits on the tenant's behalf. As the tenant, you provide the lease, trade licence details and brand concept; we prepare the drawings, calculations and forms and follow up every comment until approval."
   - q: "Is the process simpler for a coffee kiosk in a mall?"
     a: "A kiosk without cooking has a smaller scope: no kitchen exhaust or gas, and a lighter food-safety layout. It still needs the mall's design approval and, depending on the location, authority permits for power, fire safety and food."
-draft: true
+draft: false
 ---
 
 Signing the lease is the start, not the finish. Before a café or restaurant in Dubai can open its doors, the design has to be approved by the landlord, permitted by the building authority, reviewed for food safety and fire safety, and connected by DEWA. In our experience of more than 20 Food & Beverage (F&B) projects — from coffee kiosks in The Dubai Mall to full-service restaurants on Palm Jumeirah — opening dates are rarely lost on site. They are lost on a unit that was never right for F&B, on paperwork started late, and on decisions changed after approval.
