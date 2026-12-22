@@ -4,8 +4,8 @@ seoTitle: "Restaurant Fit-Out Approvals in Dubai: Guide | Crystal Fit"
 description: "Which approvals a café or restaurant needs to open in Dubai — landlord NOC, building permit, food safety, Civil Defence, DEWA and gas — and in what order."
 excerpt: "What to check before you sign the lease, which approvals you need, in what order, and how long a café or restaurant fit-out really takes in Dubai."
 date: 2026-12-22
-cover: ./img/cover-crystal-fit-drywall-jointing.jpg
-coverAlt: "Crystal Fit team jointing fire-rated drywall during a fit-out in Dubai"
+cover: ./img/cover-crystal-fit-drywall-scaffold.jpg
+coverAlt: "Crystal Fit team member jointing fire-rated drywall from a mobile scaffold during a fit-out in Dubai"
 service: cafe-restaurant-fit-out-dubai
 projects: ["panmi-coffee-shop-dubai-hills", "wala-coffee-roastery", "yoy-ukrainian-firecooking-restaurant-the-pointe-palm-jumeirah"]
 faq:
