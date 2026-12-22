@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { getPosts, fmtDate } from '../../data/blog';
+import { upcoming } from '../../data/blog-upcoming';
 import '../../styles/blog.css';
 
 // /blog/ is built only when there is at least one post to show (drafts count only with SHOW_DRAFTS=1)
@@ -31,4 +32,18 @@ const schema = [{ '@type': 'Blog', name: 'Crystal Fit Blog', url: new URL('/blog
       </article>
     ))}
   </section>
+  {upcoming.length > 0 && (
+    <section class="blog-soon" aria-labelledby="blog-soon-h">
+      <h2 id="blog-soon-h" class="blog-soon__h">Coming soon</h2>
+      <ul class="blog-soon__list">
+        {upcoming.map((u) => (
+          <li class="blog-soon__item">
+            <p class="blog-soon__topic">{u.topic}</p>
+            <h3 class="blog-soon__title">{u.title}</h3>
+            <p class="blog-soon__text">{u.text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </Base>
