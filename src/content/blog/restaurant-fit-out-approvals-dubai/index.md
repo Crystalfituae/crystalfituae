@@ -2,7 +2,7 @@
 title: "Café & Restaurant Fit-Out Approvals in Dubai: A Step-by-Step Guide"
 seoTitle: "Restaurant Fit-Out Approvals in Dubai: Guide | Crystal Fit"
 description: "Which approvals a café or restaurant needs to open in Dubai — landlord NOC, building permit, food safety, Civil Defence, DEWA and gas — and in what order."
-excerpt: "What to check before you sign the lease, which approvals you need, in what order, and how long a 200 m² café or restaurant fit-out really takes in Dubai."
+excerpt: "What to check before you sign the lease, which approvals you need, in what order, and how long a café or restaurant fit-out really takes in Dubai."
 date: 2026-12-22
 cover: ./img/cover-wala-coffee-roastery-al-quoz.jpg
 coverAlt: "Wala Coffee Roastery in Al Quoz, Dubai — F&B fit-out approved by Dubai Municipality, Civil Defence and DEWA"
@@ -14,7 +14,7 @@ faq:
   - q: "Can fit-out works start before the permits are issued?"
     a: "No. Landlords do not allow any works on site before the NOC and the building permit are issued. That is why the permit stage has to be planned into the project timeline from day one."
   - q: "How long does a restaurant fit-out take in Dubai?"
-    a: "For a typical 200 m² café or restaurant we recommend about 4 months of construction plus at least 1 month for documents: around half a month to enter the site and half a month to exit it. Inspections and paperwork continue alongside the works during those 4 months."
+    a: "Once the design is complete, a typical café or restaurant needs 2 to 3 months of construction on site and 0.5 to 1 month for drawings and approvals. The exact time depends on the size of the unit, the landlord, the location and how detailed the design already is."
   - q: "Who submits the drawings to the authorities?"
     a: "A registered consultant or contractor submits on the tenant's behalf. As the tenant, you provide the lease, trade licence details and brand concept; we prepare the drawings, calculations and forms and follow up every comment until approval."
   - q: "Is the process simpler for a coffee kiosk in a mall?"
@@ -61,6 +61,12 @@ At Crystal Fit we already know the design manuals of all the major landlords, so
 
 Most landlords also ask for contractor registration, insurance certificates and a fit-out deposit before works start. Once the drawings are accepted, the landlord issues the **NOC** that unlocks the authority submissions.
 
+Approval rarely comes back clean. Below, Emaar approves a detailed design *with comments and conditions* — the kitchen equipment list to be submitted for review, separate MEP, DM and DCD approvals, and a Tenant Variation Request for any change to the landlord's provisions — and TECOM Group, part of Dubai Holding, stamps the drawings with its No Objection.
+
+![Emaar detailed architectural design approval with comments and conditions on an F&B floor plan (project details hidden)](./img/doc-emaar-design-approval-with-comments.jpg)
+
+![Fit-out drawing stamped No Objection by TECOM Group, Dubai Holding (project details hidden)](./img/doc-tecom-no-objection-drawing.jpg)
+
 ## Step 3. Building permit for the fit-out
 
 With the NOC, a registered engineering consultant submits the architectural, MEP and — if there is a mezzanine or new openings — structural drawings to DM or DDA. The authority checks the design against the building code, accessibility, ventilation, plumbing and electrical requirements, and issues the **fit-out building permit**.
@@ -97,6 +103,8 @@ If the kitchen uses gas, the **LPG system** — gas bank, piping, detectors and 
 
 **DEWA** approves the electrical load and the connection. The MEP consultant prepares the load calculation for lighting, HVAC and kitchen equipment; if the kitchen needs more power than the unit was given, the load increase has to be applied for early, because it can involve work on the building side. Water connection and metering are handled at the same time.
 
+![DEWA provisional approval stamp on the connected-load schedule of an F&B unit (project details hidden)](./img/doc-dewa-approved-load-schedule.jpg)
+
 ## Step 7. Signage and outdoor seating
 
 External signage needs the landlord's approval and, in many locations, a separate signage permit. Outdoor seating on a terrace or a public walkway also needs landlord consent and, where it is on public land, an authority permit. Neither is part of the fit-out permit, so start them in parallel.
@@ -119,13 +127,12 @@ Once the completion certificates are issued, the trade licence and food permit c
 
 ## How long does it take? A realistic timeline
 
-For a typical café or restaurant with a built-up area of **200 m²**, we recommend planning:
+Once the design is complete and ready, a typical café or restaurant fit-out needs:
 
-- **about half a month to enter the site** — NOC, permit and site handover documents;
-- **4 months of construction** — during which our team on site also runs the documentation, the inspections and their preparation;
-- **about half a month to exit the site** — final inspections, completion certificates and handover documents.
+- **2 to 3 months of construction on site** — during which our team also runs the documentation, the inspections and their preparation;
+- **0.5 to 1 month for drawings and approvals** — landlord NOC, permits, final inspections, completion certificates and handover documents.
 
-That is **4 months for construction and at least 1 month for documents**. Larger units, complex kitchens or landlords with many internal inspections need more.
+Where in these ranges your project falls depends on **the size of the unit, the landlord, the location and how much detail the design already has**. A landlord with many internal inspections, a large kitchen or a design that still has open questions moves the project to the longer end.
 
 The best way to keep to it is to come prepared. **The more information you have about your project — finalised details, materials, kitchen equipment, suppliers and received quotes — the easier the project goes.**
 
