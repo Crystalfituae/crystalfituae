@@ -31,19 +31,16 @@ const schema = [{ '@type': 'Blog', name: 'Crystal Fit Blog', url: new URL('/blog
         <a class="bcard__more" href={`/blog/${p.id}/`} aria-label={`Read: ${p.data.title}`}>Read more</a>
       </article>
     ))}
+    {upcoming.map((u) => (
+      <article class="bcard bcard--soon">
+        <div class="bcard__img">
+          <Image src={u.image} alt="" widths={[360, 560, 760, 1120]} sizes="(min-width: 992px) 360px, (min-width: 768px) 50vw, 100vw" loading="lazy" quality={72} />
+        </div>
+        <p class="bcard__meta">{u.topic}</p>
+        <h2 class="bcard__title">{u.title}</h2>
+        <p class="bcard__text">{u.text}</p>
+        <p class="bcard__soon">Coming soon</p>
+      </article>
+    ))}
   </section>
-  {upcoming.length > 0 && (
-    <section class="blog-soon" aria-labelledby="blog-soon-h">
-      <h2 id="blog-soon-h" class="blog-soon__h">Coming soon</h2>
-      <ul class="blog-soon__list">
-        {upcoming.map((u) => (
-          <li class="blog-soon__item">
-            <p class="blog-soon__topic">{u.topic}</p>
-            <h3 class="blog-soon__title">{u.title}</h3>
-            <p class="blog-soon__text">{u.text}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
 </Base>
