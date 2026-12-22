@@ -1,0 +1,95 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getPosts, fmtDate, readMinutes } from '../../data/blog';
+import { services } from '../../data/services';
+import '../../styles/blog.css';
+import '../../styles/pages.css';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const { Content, headings } = await render(p);
+const toc = headings.filter((h) => h.depth === 2);
+const svc = services.find((s) => s.slug === d.service && !s.off);
+const allProjects = await getCollection('projects', ({ data }) => !data.draft);
+const related = d.projects.map((s) => allProjects.find((x) => x.id === s)).filter((x) => !!x);
+const og = await getImage({ src: d.cover, width: 1200, format: 'jpg' });
+const url = new URL(`/blog/${p.id}/`, Astro.site).href;
+const iso = (x: Date) => x.toISOString().slice(0, 10);
+const schema: object[] = [
+  { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: d.title, item: url },
+  ] },
+  { '@type': 'BlogPosting', headline: d.title, description: d.description, url, mainEntityOfPage: url, image: new URL(og.src, Astro.site).href,
+    datePublished: iso(d.date), dateModified: iso(d.updated ?? d.date), inLanguage: 'en',
+    author: { '@type': 'Organization', name: 'Crystal Fit', '@id': new URL('/#company', Astro.site).href },
+    publisher: { '@id': new URL('/#company', Astro.site).href } },
+];
+if (d.faq.length) schema.push({ '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title={d.seoTitle ?? `${d.title} | Crystal Fit`} description={d.description} image={og.src} noindex={d.draft} schema={schema}>
+  <article class="post">
+    <header class="post__head">
+      <nav class="post__crumbs" aria-label="Breadcrumb"><a href="/">Home</a> » <a href="/blog/">Blog</a></nav>
+      <h1>{d.title}</h1>
+      <p class="post__meta"><time datetime={iso(d.date)}>{fmtDate(d.date)}</time> · {readMinutes(p.body ?? '')} min read · {d.author}{d.draft && ' · DRAFT'}</p>
+    </header>
+    <div class="post__cover">
+      <Image src={d.cover} alt={d.coverAlt} widths={[480, 800, 1140, 1600, 2280]} sizes="(min-width: 1180px) 1140px, 100vw" loading="eager" fetchpriority="high" quality={74} />
+    </div>
+    <div class="post__grid">
+      {toc.length > 2 && (
+        <aside class="post__toc" aria-label="Contents">
+          <details open><summary>Contents</summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        </aside>
+      )}
+      <div class="post__body prose">
+        <Content />
+        {svc && (
+          <aside class="post__cta">
+            <p class="post__cta-title">Planning a café or restaurant in Dubai?</p>
+            <p>Send us the unit location and your concept. We will tell you which approvals it needs and in what order — before you sign the lease.</p>
+            <p class="post__cta-btns"><a class="btn btn--white" href="/contact/">Get in touch</a><a class="post__cta-link" href={`/${svc.slug}/`}>{svc.title.replace(/\s*\|.*$/, '')} →</a></p>
+          </aside>
+        )}
+      </div>
+    </div>
+  </article>
+  {d.faq.length > 0 && (
+    <section class="faq post__faq">
+      <h2 class="faq__title">FAQ</h2>
+      <div class="faq__list">
+        {d.faq.map((f) => (
+          <details class="faq__item"><summary><span>{f.q}</span><Icon name="caret-right" size={10} class="faq__icon" /></summary><p>{f.a}</p></details>
+        ))}
+      </div>
+    </section>
+  )}
+  {related.length > 0 && (
+    <section class="post__related">
+      <h2 class="post__related-title">Projects mentioned</h2>
+      <div class="post__related-grid">
+        {related.map((r) => (
+          <a class="sv__card" href={`/featured-projects/${r.id}/`}>
+            <Image src={r.data.cover} alt={`${r.data.title} – interior by Crystal Fit`} width={640} height={480} widths={[320, 640]} sizes="(min-width: 992px) 25vw, (min-width: 600px) 50vw, 100vw" fit="cover" loading="lazy" quality={72} />
+            <span>{r.data.title}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</Base>
+<script>
+  // phones/tablets: the contents list starts collapsed so the article is visible first
+  if (matchMedia('(max-width: 991px)').matches) document.querySelector('.post__toc details')?.removeAttribute('open');
+</script>

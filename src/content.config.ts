@@ -33,4 +33,25 @@ const projects = defineCollection({
     }),
 });
 
-export const collections = { projects };
+// Blog posts: src/content/blog/<slug>/index.md -> /blog/<slug>/. draft: true builds only with SHOW_DRAFTS=1.
+const blog = defineCollection({
+  loader: glob({ pattern: '*/index.md', base: './src/content/blog', generateId: ({ entry }) => entry.split('/')[0] }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),                       // H1 and card title
+      seoTitle: z.string().optional(),         // <title>, max 60 chars
+      description: z.string(),                 // meta description, max 160 chars
+      excerpt: z.string().optional(),          // card text on /blog/ (defaults to description)
+      date: z.coerce.date(),
+      updated: z.coerce.date().optional(),
+      author: z.string().default('Crystal Fit team'),
+      cover: image(),
+      coverAlt: z.string(),
+      service: z.string().optional(),          // service page slug for the CTA box
+      projects: z.array(z.string()).default([]), // related project slugs
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { projects, blog };

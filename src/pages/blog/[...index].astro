@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getPosts, fmtDate } from '../../data/blog';
+import '../../styles/blog.css';
+
+// /blog/ is built only when there is at least one post to show (drafts count only with SHOW_DRAFTS=1)
+export async function getStaticPaths() {
+  return (await getPosts()).length ? [{ params: { index: undefined } }] : [];
+}
+const posts = await getPosts();
+const schema = [{ '@type': 'Blog', name: 'Crystal Fit Blog', url: new URL('/blog/', Astro.site).href, publisher: { '@id': new URL('/#company', Astro.site).href },
+  blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: new URL(`/blog/${p.id}/`, Astro.site).href, datePublished: p.data.date.toISOString().slice(0, 10) })) }];
+---
+<Base title="Fit-Out Guides & Insights, Dubai | Crystal Fit Blog" description="Practical guides on café, restaurant, office and villa fit-out in Dubai: approvals, design, MEP and planning — from the Crystal Fit design & build team." schema={schema}>
+  <section class="blog-head">
+    <p class="blog-kicker">Blog</p>
+    <h1>Fit-out guides &amp; insights</h1>
+    <p class="blog-head__lead">Practical notes from our design &amp; build projects in Dubai — approvals, design, MEP and planning.</p>
+  </section>
+  <section class="blog-list">
+    {posts.map((p, i) => (
+      <article class="bcard">
+        <a class="bcard__img" href={`/blog/${p.id}/`} tabindex="-1" aria-hidden="true">
+          <Image src={p.data.cover} alt="" widths={[360, 560, 760, 1120]} sizes="(min-width: 992px) 360px, (min-width: 768px) 50vw, 100vw" loading={i < 3 ? 'eager' : 'lazy'} quality={72} />
+        </a>
+        <p class="bcard__meta"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmtDate(p.data.date)}</time>{p.data.draft && <span class="bcard__draft"> · DRAFT</span>}</p>
+        <h2 class="bcard__title"><a href={`/blog/${p.id}/`}>{p.data.title}</a></h2>
+        <p class="bcard__text">{p.data.excerpt ?? p.data.description}</p>
+        <a class="bcard__more" href={`/blog/${p.id}/`} aria-label={`Read: ${p.data.title}`}>Read more</a>
+      </article>
+    ))}
+  </section>
+</Base>

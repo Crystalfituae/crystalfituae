@@ -2,7 +2,11 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/site/logo.png';
 import { site } from '../data/site';
+import { getPosts } from '../data/blog';
 const path = Astro.url.pathname;
+// 'Blog' appears in the menu (before Contact) as soon as there is at least one published post
+const hasBlog = (await getPosts()).length > 0;
+const nav = hasBlog ? [...site.nav.slice(0, -1), { label: 'Blog', href: '/blog/' }, ...site.nav.slice(-1)] : site.nav;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 <header class="site-header">
@@ -15,7 +19,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
-        {site.nav.map((n) => n.children ? (
+        {nav.map((n: any) => n.children ? (
           <li class="has-sub">
             <a href={n.href} aria-current={isActive(n.href) || n.children.some((c) => isActive(c.href)) ? 'page' : undefined} aria-haspopup="true">{n.label}<svg class="caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
             <ul class="sub">
