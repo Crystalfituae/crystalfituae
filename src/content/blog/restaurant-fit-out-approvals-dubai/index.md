@@ -1,5 +1,5 @@
 ---
-title: "Café & Restaurant Fit-Out Approvals in Dubai: A Step-by-Step Guide"
+title: "Café & Restaurant Fit-Out Approvals in Dubai"
 seoTitle: "Restaurant Fit-Out Approvals in Dubai: Guide | Crystal Fit"
 description: "Which approvals a café or restaurant needs to open in Dubai — landlord NOC, building permit, food safety, Civil Defence, DEWA and gas — and in what order."
 excerpt: "What to check before you sign the lease, which approvals you need, in what order, and how long a café or restaurant fit-out really takes in Dubai."
@@ -61,11 +61,9 @@ At Crystal Fit we already know the design manuals of all the major landlords, so
 
 Most landlords also ask for contractor registration, insurance certificates and a fit-out deposit before works start. Once the drawings are accepted, the landlord issues the **NOC** that unlocks the authority submissions.
 
-Approval rarely comes back clean. Below, Emaar approves a detailed design *with comments and conditions* — the kitchen equipment list to be submitted for review, separate MEP, DM and DCD approvals, and a Tenant Variation Request for any change to the landlord's provisions — and TECOM Group, part of Dubai Holding, stamps the drawings with its No Objection.
+Approval rarely comes back clean. Below, Emaar approves a detailed design *with comments and conditions* — the kitchen equipment list to be submitted for review, separate MEP, DM and DCD approvals, and a Tenant Variation Request for any change to the landlord's provisions.
 
 ![Emaar detailed architectural design approval with comments and conditions on an F&B floor plan (project details hidden)](./img/doc-emaar-design-approval-with-comments.jpg)
-
-![Fit-out drawing stamped No Objection by TECOM Group, Dubai Holding (project details hidden)](./img/doc-tecom-no-objection-drawing.jpg)
 
 ## Step 3. Building permit for the fit-out
 
@@ -96,8 +94,6 @@ Any place that prepares or serves food needs its layout reviewed by the food-saf
 ![Fire-fighting sprinkler layout stamped and approved by Dubai Civil Defence (names hidden)](./img/doc-dcd-approved-fire-fighting-drawing.jpg)
 
 If the kitchen uses gas, the **LPG system** — gas bank, piping, detectors and shut-off valves — is designed, installed and tested by a DCD-approved gas contractor and approved separately.
-
-![Dubai Civil Defence final approval of the fire and life safety drawings (project details hidden)](./img/doc-dcd-final-approval.jpg)
 
 ## Step 6. DEWA: power and water
 
