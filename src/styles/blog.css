@@ -43,7 +43,6 @@ html { scroll-behavior: smooth; }
 .post__grid { max-width: var(--boxed); margin: 0 auto; padding: 44px 20px 40px; }
 
 .prose { font-family: var(--ff-head); font-size: var(--fs-body); line-height: var(--lh-body); font-weight: 300; color: var(--ink); }
-.prose > p:first-child { font-size: var(--fs-lead); line-height: var(--lh-lead); }
 .prose h2 { font-family: var(--ff-head); font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #000; margin: 48px 0 14px; scroll-margin-top: 30px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 18px; }
 .prose ul, .prose ol { padding-left: 22px; }
@@ -90,8 +89,22 @@ html { scroll-behavior: smooth; }
   .post__grid { padding: 28px 16px 30px; }
   .post__toc { padding: 28px 16px 0; }
   .prose p:has(> img + img) { grid-template-columns: 1fr; }
-  .prose > p:first-child { font-size: 19px; line-height: 30px; }
   .post__cta { padding: 26px 22px; }
   .post__related { padding: 44px 16px 50px; }
   .post__related-title { font-size: 26px; line-height: 32px; }
 }
+
+/* post page = one type system: Raleway text 17/300 everywhere, one heading style (20/600 uppercase), one small label style */
+.post .post__crumbs, .post .post__meta { font-size: var(--fs-cap); line-height: var(--lh-cap); letter-spacing: 1px; }
+.post .post__toc-title, .post__faq .faq__title, .post__related .post__related-title { font-family: var(--ff-head); font-size: var(--fs-h3); line-height: var(--lh-h3); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.post .post__toc-title, .post__faq .faq__title { color: #000; }
+.post .post__toc a, .post__faq .faq__item summary, .post__faq .faq__item p, .post .post__cta p, .post .post__cta-link { font-family: var(--ff-head); font-size: var(--fs-body); line-height: var(--lh-body); }
+.post .post__toc a { font-weight: 300; }
+.post__faq .faq__item summary { font-weight: 600; }
+.post__faq .faq__item p { font-weight: 300; color: var(--ink); }
+/* FAQ and "Projects mentioned" share the text column's left edge */
+.faq.post__faq { max-width: var(--boxed); padding: 0 20px; }
+.post__faq .faq__item summary { padding-left: 0; padding-right: 0; }
+.post__faq .faq__item p { padding-left: 0; padding-right: 0; }
+.post__related-title, .post__related-grid { max-width: calc(var(--boxed) - 40px); }
+@media (max-width: 767px) { .post__faq { padding: 0 16px; margin-left: 0; margin-right: 0; } }
