@@ -45,14 +45,13 @@ if (d.faq.length) schema.push({ '@type': 'FAQPage', mainEntity: d.faq.map((f) =>
     <div class="post__cover">
       <Image src={d.cover} alt={d.coverAlt} widths={[480, 800, 1140, 1600, 2280]} sizes="(min-width: 1180px) 1140px, 100vw" loading="eager" fetchpriority="high" quality={74} />
     </div>
+    {toc.length > 2 && (
+      <nav class="post__toc" aria-label="Contents">
+        <p class="post__toc-title">Contents</p>
+        <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
     <div class="post__grid">
-      {toc.length > 2 && (
-        <aside class="post__toc" aria-label="Contents">
-          <details open><summary>Contents</summary>
-            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
-          </details>
-        </aside>
-      )}
       <div class="post__body prose">
         <Content />
         {svc && (
@@ -89,7 +88,3 @@ if (d.faq.length) schema.push({ '@type': 'FAQPage', mainEntity: d.faq.map((f) =>
     </section>
   )}
 </Base>
-<script>
-  // phones/tablets: the contents list starts collapsed so the article is visible first
-  if (matchMedia('(max-width: 991px)').matches) document.querySelector('.post__toc details')?.removeAttribute('open');
-</script>

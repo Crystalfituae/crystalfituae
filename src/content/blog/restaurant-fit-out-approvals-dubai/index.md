@@ -7,7 +7,7 @@ date: 2026-12-22
 cover: ./img/cover-wala-coffee-roastery-al-quoz.jpg
 coverAlt: "Wala Coffee Roastery in Al Quoz, Dubai — F&B fit-out approved by Dubai Municipality, Civil Defence and DEWA"
 service: cafe-restaurant-fit-out-dubai
-projects: ["wala-coffee-roastery", "roasters-downtown", "yoy-ukrainian-firecooking-restaurant-the-pointe-palm-jumeirah", "panmi-coffee-shop-dubai-hills"]
+projects: ["panmi-coffee-shop-dubai-hills", "wala-coffee-roastery", "yoy-ukrainian-firecooking-restaurant-the-pointe-palm-jumeirah"]
 faq:
   - q: "Do I need new approvals if the unit was a restaurant before?"
     a: "In most cases, yes. A new tenant, a new layout or a new menu means a new fit-out permit, food-safety review and Civil Defence approval. Existing exhaust, grease trap or fire systems can sometimes be reused, but only after they are checked against the new design."
@@ -67,6 +67,8 @@ With the NOC, a registered engineering consultant submits the architectural, MEP
 
 No works can start on site without it — landlords simply do not allow it. Everything later — inspections, completion and the trade licence — refers back to this permit.
 
+![Fit-out permit issued by the Dubai Development Authority for an F&B unit in Dubai Hills (project details hidden)](./img/doc-dda-fit-out-permit.jpg)
+
 ## Step 4. Food safety: approve the kitchen in the design stage
 
 Any place that prepares or serves food needs its layout reviewed by the food-safety authority — in most of Dubai, the **Dubai Municipality Food Safety Department**. The review looks at how food moves through the unit:
@@ -79,13 +81,17 @@ Any place that prepares or serves food needs its layout reviewed by the food-saf
 
 **This approval belongs to the design stage, not to the site.** We insist on two things before our team enters the site and starts any works: **a kitchen supplier on board**, and **a signed kitchen layout approved by Food Safety**. By then the kitchen is finalised with the selected supplier, and the work on the kitchen equipment — including the hood, its fire-suppression system and the other safety systems — is already under way.
 
+![Dubai Municipality Food Safety Department layout assessment for a coffee shop and restaurant (project details hidden)](./img/doc-food-safety-layout-assessment.jpg)
+
 ## Step 5. Civil Defence: fire safety and gas
 
 **Dubai Civil Defence (DCD)** approves everything that keeps guests safe in a fire: fire alarm, sprinklers and fire fighting, emergency lighting, exit signs and escape routes, and the **fire-suppression system inside the kitchen hood**. The drawings are submitted, and the systems installed and tested, through DCD-approved companies.
 
+![Fire-fighting sprinkler layout stamped and approved by Dubai Civil Defence (names hidden)](./img/doc-dcd-approved-fire-fighting-drawing.jpg)
+
 If the kitchen uses gas, the **LPG system** — gas bank, piping, detectors and shut-off valves — is designed, installed and tested by a DCD-approved gas contractor and approved separately.
 
-![Fit-out works in progress in Dubai: ceilings, lighting and services are installed before the authority inspections](./img/mep-works-before-ceiling-closure.jpg)
+![Dubai Civil Defence final approval of the fire and life safety drawings (project details hidden)](./img/doc-dcd-final-approval.jpg)
 
 ## Step 6. DEWA: power and water
 
@@ -106,9 +112,10 @@ The final inspections are linked to each other, and one cannot happen before the
 
 Alongside them, the landlord carries out its own inspections and DEWA energises the supply. Civil Defence is one of the last steps, but not the last one — so every day saved on it moves the opening date. Wherever possible, we arrange inspections on site before the final finishing works, as soon as the site is ready for them.
 
-Once the completion certificates are issued, the trade licence and food permit can be finalised and the doors can open.
+![Kitchen exhaust ducting and units installed and insulated, ready for the MEP inspection before the ceiling is closed](./img/site-mep-pre-ceiling-closure-inspection.jpg)
+![Pressure test of the fire-fighting pipework before the Civil Defence inspection](./img/site-fire-pipe-pressure-test.jpg)
 
-![Roasters specialty coffee on The Boulevard, Downtown Dubai — completed and approved by Emaar, DM, DCD and DEWA](./img/roasters-downtown-completed.jpg)
+Once the completion certificates are issued, the trade licence and food permit can be finalised and the doors can open.
 
 ## How long does it take? A realistic timeline
 
